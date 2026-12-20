@@ -23,4 +23,8 @@ public class SeatHoldService {
     public void release(Long tripId, String seat){
         redis.delete("hold:" + tripId + ":" + seat);
     }
+
+    public void makeParmanent(Long tripId, String seat) {
+        redis.persist("hold:" + tripId + ":" + seat);
+    }
 }
