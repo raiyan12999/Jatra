@@ -36,14 +36,11 @@ public class Booking {
         this.paymentRef = paymentRef;
     }
 
-    public Long getId(){
-        return id;
-    }
-
-    public Long getTripId(){ return tripId; }
-    public String getSeatNumber() {
-
-        return seatNumber;
-    }
-    public String getUserId(){ return userId; }
+    public Long getId() { return id; }
+    public Long getTripId() { return tripId; }
+    public String getSeatNumber() { return seatNumber; }
+    public String getUserId() { return userId; }
+    public int getAmount() { return amount; }
+    public BookingStatus getStatus() { return status; }
+    public String getPaymentRef() { return paymentRef; }
 }

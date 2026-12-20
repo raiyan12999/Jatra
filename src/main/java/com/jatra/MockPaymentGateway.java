@@ -1,7 +1,10 @@
 package com.jatra;
 
 import com.jatra.repository.PaymentGateway;
+import org.springframework.context.annotation.Bean;
+import org.springframework.stereotype.Component;
 
+@Component
 public class MockPaymentGateway implements PaymentGateway {
 
     @Override
