@@ -1,9 +1,7 @@
 package com.jatra.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.jatra.BookingStatus;
+import jakarta.persistence.*;
 
 @Entity
 public class Booking {
@@ -13,6 +11,14 @@ public class Booking {
     private Long tripId;
     private String seatNumber;
     private String userId;
+    private int amount;
+
+    @Enumerated(EnumType.STRING)
+    private BookingStatus status = BookingStatus.PENDING;
+
+    @Column(unique = true)
+    private String paymentRef;
+
 
     protected Booking() {}
 
@@ -20,6 +26,14 @@ public class Booking {
         this.tripId = tripId;
         this.seatNumber = seatNumber;
         this.userId = userId;
+    }
+
+    public Booking(Long tripId, String seatNumber, String userId, int amount, String paymentRef) {
+        this.tripId = tripId;
+        this.seatNumber = seatNumber;
+        this.userId = userId;
+        this.amount = amount;
+        this.paymentRef = paymentRef;
     }
 
     public Long getId(){
