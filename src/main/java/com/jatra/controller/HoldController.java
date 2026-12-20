@@ -1,5 +1,7 @@
 package com.jatra.controller;
 
+import com.jatra.repository.TripRepository;
+import com.jatra.service.CheckoutService;
 import com.jatra.service.RateLimiter;
 import com.jatra.service.SeatHoldService;
 
@@ -12,10 +14,14 @@ public class HoldController {
 
     private final SeatHoldService seatHoldService;
     private final RateLimiter rateLimiter;
+    private final TripRepository tripRepository;
+    private final CheckoutService checkoutService;
 
-    public HoldController(SeatHoldService seatHoldService, RateLimiter rateLimiter){
+    public HoldController(SeatHoldService seatHoldService, RateLimiter rateLimiter, TripRepository tripRepository, CheckoutService checkoutService){
         this.seatHoldService = seatHoldService;
         this.rateLimiter = rateLimiter;
+        this.tripRepository = tripRepository;
+        this.checkoutService = checkoutService;
     }
 
     @PostMapping("/{tripId}/seats/{seat}/hold")
@@ -26,9 +32,14 @@ public class HoldController {
             return ResponseEntity.status(429).body("Too many attempt. Please slow down");
         }
 
+        if (!tripRepository.existsById(tripId)) {
+            return ResponseEntity.status(404).body("No such trip");
+        }
+
         if(!seatHoldService.tryHold(tripId, seat, userId)) {
             return ResponseEntity.status(409).body("Seat already held by someone");
         }
-        return ResponseEntity.ok("Seat " + seat + " held for 5 minutes");
+        String paymentUrl = checkoutService.startCheckout(tripId, seat, userId);
+        return ResponseEntity.ok("Seat " + seat + " held for 5 minutes. Pay here: " + paymentUrl);
     }
 }
